@@ -23,7 +23,6 @@ func _process(delta: float) -> void:
 		#print(quests)
 	pass
 
-
 func _on_npc_quest_released(quest: Variant) -> void:
 	if quest not in  quests:
 		quests.append(quest)
@@ -32,19 +31,35 @@ func _on_npc_quest_released(quest: Variant) -> void:
 
 func _on_player_action_completed(action: Variant) -> void:
 	for quest in quests:
-		var tasks_finished = 0
+		# var tasks_finished = 0
 		var taskmaster_id : int = quest[quest.size() - 1]
+		var taskmaster = instance_from_id(taskmaster_id) # gets id of the npc that sent the task
 		
+		var task_index : int = 0
 		for task in quest:
 			if typeof(task) != TYPE_INT:
 				if task[0] == action[0]: # if same type of task
-					if task[1] == action[1]: # if same type of requirement
-						task[2] -= action[2] # subtracts amount of action from amount of task (NOTE: COULD BE A BAD WAY OF DOING THINGS BY DEFAULT; MORE OR LESS MAKES EACH TASK "GAIN X Y" AND NOT "HAVE X Y". MIGHT NEED TO WORK ON A TASK BY TASK BASIS)
+					if task[1] == action[1] and task[3] == 0: # if same type of requirement and a GAIN task
+						task[2] -= action[2] # subtracts amount of action from amount of task 
 					if task[2] <= 0: # if task finished
-						tasks_finished += 1
+						taskmaster.update_task(task_index, action[2], quest[1])
 						
-		if tasks_finished == quest.size() - 1: # if all tasks in quest are finished
-			var taskmaster = instance_from_id(taskmaster_id) # gets id of the npc that sent the task
-			taskmaster.quest_completed() # task completed
+						
+			task_index += 1
+		#if tasks_finished == quest.size() - 1: # if all tasks in quest are finished
+			
+			#taskmaster.quest_completed() # task completed
 		
+	pass # Replace with function body.
+
+
+func _on_npc_quest_finished(quest_id: Variant) -> void:
+	print(quests)
+	print("ESHTIUE")
+	for i in range(0, quests.size()):
+		var quest = quests[i]
+		if quest[quest.size() - 1] == quest_id:
+			quests.remove_at(i)
+	print(quests)
+			
 	pass # Replace with function body.
