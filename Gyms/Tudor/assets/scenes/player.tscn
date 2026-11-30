@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cm56fe0yqu0tl"]
 
-[ext_resource type="Script" uid="uid://dwlvajxi5eux6" path="res://Gyms/Tudor/assets/scenes/player.gd" id="1_s0rur"]
+[ext_resource type="Script" uid="uid://dwlvajxi5eux6" path="res://Gyms/Tudor/assets/scripts/player.gd" id="1_s0rur"]
 
 [sub_resource type="Gradient" id="Gradient_q6m5p"]
 offsets = PackedFloat32Array(0.012048185, 1)

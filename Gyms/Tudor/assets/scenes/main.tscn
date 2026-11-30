@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://chgkuy5q6kf3u"]
 
-[ext_resource type="Script" uid="uid://cl7f354wke5l0" path="res://Gyms/Tudor/assets/scenes/main.gd" id="1_3pp55"]
+[ext_resource type="Script" uid="uid://cl7f354wke5l0" path="res://Gyms/Tudor/assets/scripts/main.gd" id="1_3pp55"]
 [ext_resource type="PackedScene" uid="uid://cm56fe0yqu0tl" path="res://Gyms/Tudor/assets/scenes/player.tscn" id="1_o7gkj"]
 [ext_resource type="PackedScene" uid="uid://dojh5yl6rojwu" path="res://Gyms/Tudor/assets/scenes/npc.tscn" id="2_81p0b"]
 [ext_resource type="Texture2D" uid="uid://ck1ckyf47yp7r" path="res://icon.svg" id="3_acip0"]

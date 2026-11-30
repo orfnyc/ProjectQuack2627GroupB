@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o3nbxmun7p72"]
 
-[ext_resource type="Script" uid="uid://dctlqwpdr0qbt" path="res://Gyms/Tudor/assets/scenes/killzone.gd" id="1_0xmur"]
+[ext_resource type="Script" uid="uid://dctlqwpdr0qbt" path="res://Gyms/Tudor/assets/scripts/killzone.gd" id="1_0xmur"]
 
 [node name="Killzone" type="Area2D" unique_id=178532175]
 script = ExtResource("1_0xmur")

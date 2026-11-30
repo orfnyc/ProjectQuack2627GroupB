@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dojh5yl6rojwu"]
 
-[ext_resource type="Script" uid="uid://cv03vtsnwply6" path="res://Gyms/Tudor/assets/scenes/testnpc.gd" id="1_x7cxw"]
+[ext_resource type="Script" uid="uid://cv03vtsnwply6" path="res://Gyms/Tudor/assets/scripts/testnpc.gd" id="1_x7cxw"]
 
 [node name="NPC" type="Area2D" unique_id=599981816]
 script = ExtResource("1_x7cxw")
