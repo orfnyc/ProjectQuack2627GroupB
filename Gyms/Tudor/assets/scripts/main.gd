@@ -16,8 +16,35 @@ var quests : Array = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#const NPC_DATA_PATH = "res://Gyms/Tudor/assets/data/npc_info.csv"
+	#var npc_data_string = FileAccess.get_file_as_string(NPC_DATA_PATH) #NPC_DATA_FILE.get_as_text()
+	#npc_data_string.remove_chars("\r")
+	#
+	#var line_array = npc_data_string.split("\n")
+	#var val_array : Array[Array]
+	#
+	#for line in line_array:
+		#val_array.append(line.split(","))
+	#
+	#print(val_array)
+
+	load_quests()
+	
 	pass # Replace with function body.
 
+func load_quests() -> void:
+	var json_str = FileAccess.get_file_as_string("res://Gyms/Tudor/assets/data/npc_info.json")
+	json_str.remove_chars("\r")
+	var json = JSON.new()
+	json.parse(json_str)
+	var json_dict = json.data
+	
+	for npc in json_dict:
+		var npc_data = json_dict[npc]
+		var npc_node = get_node("NPCs/" + npc)
+		var true_taskmaster_id = npc_node.get_instance_id()
+		print(true_taskmaster_id)
+		npc_data["quests"]["taskmaster_id"] = true_taskmaster_id
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

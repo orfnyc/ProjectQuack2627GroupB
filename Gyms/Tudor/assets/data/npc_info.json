@@ -1,0 +1,15 @@
+{
+	"NPC1": {
+		"quests": [
+			{
+				"tasks": [
+					[0, 0, 30]
+				],
+				"quest_id": 0,
+				"taskmaster_id": 0
+			}
+		],
+		"npc_id": 0
+	}
+
+}

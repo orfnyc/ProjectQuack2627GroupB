@@ -257,7 +257,7 @@ polygon = PackedVector2Array(-12, -22, -80, -4, -82, -43)
 
 [node name="NPCs" type="Node" parent="." unique_id=236250776]
 
-[node name="NPC" parent="NPCs" unique_id=599981816 instance=ExtResource("2_81p0b")]
+[node name="NPC1" parent="NPCs" unique_id=599981816 instance=ExtResource("2_81p0b")]
 position = Vector2(68, -8)
 hello_dialogue = "hello gradient man"
 sell_dialogue = "thanks for your purchase"
@@ -265,13 +265,13 @@ reject_dialogue = "sorry you dont have enough mult"
 sell_cost = 25
 quests = Array[Array]([[[3, 0, 30, 0], 0]])
 
-[node name="Sprite2D" type="Sprite2D" parent="NPCs/NPC" unique_id=211480709]
+[node name="Sprite2D" type="Sprite2D" parent="NPCs/NPC1" unique_id=211480709]
 texture = SubResource("GradientTexture2D_81p0b")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC" unique_id=299081277]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC1" unique_id=299081277]
 shape = SubResource("RectangleShape2D_acip0")
 
-[node name="Dialogue" type="Label" parent="NPCs/NPC" unique_id=278634862]
+[node name="Dialogue" type="Label" parent="NPCs/NPC1" unique_id=278634862]
 offset_left = -21.0
 offset_top = -38.0
 offset_right = 32.0
@@ -317,7 +317,7 @@ position = Vector2(-2, 75)
 shape = SubResource("WorldBoundaryShape2D_p3trt")
 
 [connection signal="action_completed" from="Player" to="." method="_on_player_action_completed"]
-[connection signal="quest_finished" from="NPCs/NPC" to="." method="_on_npc_quest_finished"]
-[connection signal="quest_released" from="NPCs/NPC" to="." method="_on_npc_quest_released"]
+[connection signal="quest_finished" from="NPCs/NPC1" to="." method="_on_npc_quest_finished"]
+[connection signal="quest_released" from="NPCs/NPC1" to="." method="_on_npc_quest_released"]
 [connection signal="quest_finished" from="NPCs/NPC2" to="." method="_on_npc_quest_finished"]
 [connection signal="quest_released" from="NPCs/NPC2" to="." method="_on_npc_quest_released"]
