@@ -3,7 +3,7 @@
 		"quests": [
 			{
 				"tasks": [
-					[0, 0, 30]
+					[3, 0, 30, 0]
 				],
 				"quest_id": 0,
 				"taskmaster_id": 0

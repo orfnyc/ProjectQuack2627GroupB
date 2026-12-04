@@ -1,6 +1,7 @@
 extends Node2D
 
 var quests : Array = []
+var json_dict : Dictionary
 # IF THE FIRST LINE BELOW HERE IS "QUESTS ARE EACH AN ARRAY OF ARRAYS OF 3 ITEMS" IT'S OUTDATED. THEY'RE NOW OBJECTS AND I DIDN'T GET AROUND TO CHANGING THE EXPLANATION YET
 
 # QUESTS ARE EACH AN ARRAY OF ARRAYS OF 3 ITEMS
@@ -27,24 +28,43 @@ func _ready() -> void:
 		#val_array.append(line.split(","))
 	#
 	#print(val_array)
-
-	load_quests()
+	print("JSON DICT: ", json_dict)
+	load_json_file()
+	print("JSON DICT AFTER: ", json_dict)
+	assign_quests()
 	
 	pass # Replace with function body.
 
-func load_quests() -> void:
+func assign_quests() -> void:
+	for npc in json_dict:
+		var npc_data = json_dict[npc]
+		for quest in npc_data["quests"]:
+			var task_array : Array
+			for task in quest["tasks"]:
+				assert(task.size() == 4, "Tasks need 4 components")
+				task_array.append(QuestTask.new(task[0], task[1], task[2], task[3]))
+			var taskmaster = instance_from_id(quest["taskmaster_id"])
+			taskmaster.add_quest(task_array, quest["quest_id"], quest["taskmaster_id"])
+			
+				
+		pass
+
+func load_json_file() -> void:
 	var json_str = FileAccess.get_file_as_string("res://Gyms/Tudor/assets/data/npc_info.json")
 	json_str.remove_chars("\r")
 	var json = JSON.new()
 	json.parse(json_str)
-	var json_dict = json.data
+	json_dict = json.data
 	
 	for npc in json_dict:
 		var npc_data = json_dict[npc]
 		var npc_node = get_node("NPCs/" + npc)
 		var true_taskmaster_id = npc_node.get_instance_id()
-		print(true_taskmaster_id)
-		npc_data["quests"]["taskmaster_id"] = true_taskmaster_id
+		print(npc_data["quests"])
+		for quest in npc_data["quests"]:
+			quest["taskmaster_id"] = true_taskmaster_id
+		
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -59,19 +79,20 @@ func _on_npc_quest_released(quest: Variant) -> void:
 
 
 func _on_player_action_completed(action: Variant) -> void:
+	
 	for quest in quests:
+		
 		# var tasks_finished = 0
-		var taskmaster_id : int = quest[quest.size() - 1]
+		var taskmaster_id : int = quest.get_taskmaster()
 		var taskmaster = instance_from_id(taskmaster_id) # gets id of the npc that sent the task
 		
 		var task_index : int = 0
-		for task in quest:
-			if typeof(task) != TYPE_INT:
-				if task[0] == action[0]: # if same type of task
-					if task[1] == action[1] and task[3] == 0: # if same type of requirement and a GAIN task
-						task[2] -= action[2] # subtracts amount of action from amount of task 
-					if task[2] <= 0: # if task finished
-						taskmaster.update_task(task_index, action[2], quest[1])
+		for task in quest.get_tasks():
+			if task.get_action_type() == action[0]: # if same type of task
+				if task.get_resource() == action[1] and task.get_type() == 0: # if same type of requirement and a GAIN task
+					task.decrease_value(action[2]) # subtracts amount of action from amount of task 
+				if task.get_value() <= 0: # if task finished
+					taskmaster.update_task(task_index, action[2], quest["quest_id"])
 						
 						
 			task_index += 1
@@ -83,12 +104,10 @@ func _on_player_action_completed(action: Variant) -> void:
 
 
 func _on_npc_quest_finished(quest_id: Variant) -> void:
-	print(quests)
 	print("ESHTIUE")
 	for i in range(0, quests.size()):
 		var quest = quests[i]
-		if quest[quest.size() - 1] == quest_id:
+		if quest["quest_id"] == quest_id:
 			quests.remove_at(i)
-	print(quests)
 			
 	pass # Replace with function body.

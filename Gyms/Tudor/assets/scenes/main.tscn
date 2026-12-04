@@ -263,7 +263,6 @@ hello_dialogue = "hello gradient man"
 sell_dialogue = "thanks for your purchase"
 reject_dialogue = "sorry you dont have enough mult"
 sell_cost = 25
-quests = Array[Array]([[[3, 0, 30, 0], 0]])
 
 [node name="Sprite2D" type="Sprite2D" parent="NPCs/NPC1" unique_id=211480709]
 texture = SubResource("GradientTexture2D_81p0b")
@@ -283,7 +282,6 @@ hello_dialogue = "oh hey gradient man"
 sell_dialogue = "sell me this multiplier"
 reject_dialogue = "poor"
 sell_cost = 1
-quests = Array[Array]([[[3, 0, 30, 0], 1]])
 
 [node name="Sprite2D" type="Sprite2D" parent="NPCs/NPC2" unique_id=1909961803]
 position = Vector2(175, -10.5)

@@ -20,7 +20,7 @@ func get_gain_tasks() -> Array:
 	
 	return gain_tasks
 	
-func get_task(index : int) -> int:
+func get_task(index : int) -> QuestTask:
 	return tasks[index]
 	
 func get_quest_id() -> int:
@@ -29,6 +29,10 @@ func get_quest_id() -> int:
 func get_taskmaster() -> int:
 	return taskmaster
 	
+func _to_string():
+	var format_string = "Tasks: %s\nQuest_ID: %s\nTaskmaster: %s\n"
+	var actual_string = format_string % [tasks, quest_id, taskmaster]
+	return actual_string
 
 ## Called when the node enters the scene tree for the first time.
 #func _ready() -> void:
