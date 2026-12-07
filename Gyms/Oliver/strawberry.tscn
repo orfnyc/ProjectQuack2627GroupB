@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dnp1em8ap22bi"]
+
+[ext_resource type="Texture2D" uid="uid://ct8cwquheiy5v" path="res://Assets/strawberry.png" id="1_xrxov"]
+
+[node name="Strawberry" type="Sprite2D" unique_id=1928997654]
+position = Vector2(535.5, 476)
+scale = Vector2(0.646875, 0.4125)
+texture = ExtResource("1_xrxov")

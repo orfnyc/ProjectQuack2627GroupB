@@ -5,9 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://c7kvj4boukq1" path="res://Gyms/Oliver/DemoOct29/PlayerOct29.tscn" id="2_h0rog"]
 [ext_resource type="PackedScene" uid="uid://3rqbswlhhqeb" path="res://Gyms/Oliver/DemoOct29/ObjectFactory.tscn" id="4_xuwnc"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_tt24h"]
-font_size = 32
-
 [node name="DemoOct29" type="Node2D" unique_id=1591560182]
 script = ExtResource("1_tt24h")
 
@@ -19,18 +16,6 @@ tile_set = ExtResource("1_6l4lt")
 position = Vector2(501, 416)
 scale = Vector2(0.25, 0.25)
 
-[node name="TestUI" type="VBoxContainer" parent="." unique_id=1257056673]
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 1.0
-grow_vertical = 2
-size_flags_horizontal = 2
-size_flags_vertical = 2
-
-[node name="PlayerLastDirection" type="Label" parent="TestUI" unique_id=551612996]
-layout_mode = 2
-label_settings = SubResource("LabelSettings_tt24h")
-
 [node name="LevelBounds" type="Node" parent="." unique_id=4720537]
 
 [node name="TopRight" type="Node2D" parent="LevelBounds" unique_id=1016998203]
@@ -40,5 +25,34 @@ position = Vector2(2896, 0)
 position = Vector2(0, 1184)
 
 [node name="ObjectFactory" parent="." unique_id=449227587 instance=ExtResource("4_xuwnc")]
+
+[node name="UIDemoNov23" type="CanvasLayer" parent="." unique_id=636677121]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIDemoNov23" unique_id=1889798656]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UIDemoNov23/HBoxContainer" unique_id=1206738135]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Test 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UIDemoNov23/HBoxContainer" unique_id=1870125819]
+layout_mode = 2
+text = "Test 1"
+
+[node name="Label3" type="Label" parent="UIDemoNov23/HBoxContainer" unique_id=461453608]
+layout_mode = 2
+text = "Test 2"
+horizontal_alignment = 2
+
+[node name="Label4" type="Label" parent="UIDemoNov23/HBoxContainer" unique_id=1228588032]
+layout_mode = 2
+text = "Test 3"
 
 [connection signal="last_direction_signal" from="PlayerOct29" to="." method="_on_player_oct_29_last_direction_signal"]

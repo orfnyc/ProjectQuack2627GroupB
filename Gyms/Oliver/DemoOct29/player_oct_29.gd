@@ -1,6 +1,10 @@
+class_name TestParent
+
 extends CharacterBody2D
 
 signal last_direction_signal(ld: int)
+
+signal jumped(random_number: int)
 
 const GRAVITY: float = 500.0
 const JUMP_IMPULSE: float = 300.0
@@ -32,6 +36,7 @@ func _physics_process(delta: float) -> void:
 			
 	# Jump
 	if is_on_floor() and Input.is_action_just_pressed("up"):
+		jumped.emit(randi_range(0,10))
 		velocity.y -= JUMP_IMPULSE
 		
 	# Wall Jump
