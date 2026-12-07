@@ -33,12 +33,3 @@ func _to_string():
 	var format_string = "Tasks: %s\nQuest_ID: %s\nTaskmaster: %s\n"
 	var actual_string = format_string % [tasks, quest_id, taskmaster]
 	return actual_string
-
-## Called when the node enters the scene tree for the first time.
-#func _ready() -> void:
-	#pass # Replace with function body.
-#
-#
-## Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-	#pass

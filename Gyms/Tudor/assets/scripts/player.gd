@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 		if mult != int(mult): # only happens if they're not equal so it doesn't set a value to itself and spend processing power
 			mult = int(mult) # when landing, round multiplier
 #
-	var direction := Input.get_axis("ui_left", "ui_right") # -1 if pressing left, 1 if pressing right, 0 if neither
+	var direction := Input.get_axis("left", "right") # -1 if pressing left, 1 if pressing right, 0 if neither
 	if direction == 0: # not pressing directional inputs
 		if is_on_floor(): # if player is on the floor
 			if velocity.x > 0:

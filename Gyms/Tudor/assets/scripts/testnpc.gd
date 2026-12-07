@@ -76,7 +76,6 @@ func add_quest(new_tasks : Array, new_quest_id : int, new_taskmaster: int) -> vo
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		print("hi")
 		dialogue.text = hello_dialogue
 
 func _on_body_exited(body: Node2D) -> void:

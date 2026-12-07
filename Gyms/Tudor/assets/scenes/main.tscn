@@ -314,6 +314,12 @@ tile_set = SubResource("TileSet_cqmin")
 position = Vector2(-2, 75)
 shape = SubResource("WorldBoundaryShape2D_p3trt")
 
+[node name="OngoingQuests" type="Label" parent="." unique_id=1805668978]
+offset_left = -130.0
+offset_top = -162.0
+offset_right = -90.0
+offset_bottom = -139.0
+
 [connection signal="action_completed" from="Player" to="." method="_on_player_action_completed"]
 [connection signal="quest_finished" from="NPCs/NPC1" to="." method="_on_npc_quest_finished"]
 [connection signal="quest_released" from="NPCs/NPC1" to="." method="_on_npc_quest_released"]
